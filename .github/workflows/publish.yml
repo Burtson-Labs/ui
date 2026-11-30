@@ -62,6 +62,8 @@ jobs:
           node-version: '22'
           registry-url: https://registry.npmjs.org
       - run: npm ci --ignore-scripts
+      # Trusted publishing needs npm 11.5.1 or later; Node 22 ships npm 10.
+      - run: npm install -g npm@11
       # ci ran the full check on this commit; this only rebuilds what ships.
       - run: npm run build
       - run: npm pack --dry-run
@@ -78,29 +80,9 @@ jobs:
             echo "published=false" >> "$GITHUB_OUTPUT"
           fi
 
-      # --ignore-scripts: prepublishOnly would rerun the whole check, which ci
-      # already passed for this commit.
-      # The registry can take minutes to show a version it has just accepted,
-      # so a queued run for a later commit may try again. npm refuses to
-      # publish over an existing version (E403); that is the version being on
-      # the registry, not a failure.
-      - name: Publish
-        if: steps.check.outputs.published == 'false'
-        run: |
-          set +e
-          npm publish --provenance --access public --ignore-scripts 2>&1 | tee publish.log
-          rc=${PIPESTATUS[0]}
-          set -e
-          if [ "$rc" -ne 0 ] && grep -qE "E403|EPUBLISHCONFLICT|cannot publish over|previously published" publish.log; then
-            echo "::notice title=Already published::The registry already has this version; nothing to do."
-            exit 0
-          fi
-          exit "$rc"
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-
       # Some Burtson Labs apps route the whole @burtson-labs scope to GitHub
-      # Packages (.npmrc), so the same version is published there too.
+      # Packages (.npmrc), so the same version is published there too. It runs
+      # first, so a failed npm publish does not hold the mirror back.
       - name: Publish to GitHub Packages
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -121,3 +103,25 @@ jobs:
               exit "$rc"
             fi
           fi
+
+      # npm trusted publishing (OIDC from this workflow, id-token: write): no
+      # NPM_TOKEN. Needs npm >= 11.5.1 and a trusted-publisher entry on
+      # npmjs.com for Burtson-Labs/ui, workflow publish.yml.
+      # --ignore-scripts: prepublishOnly would rerun the whole check, which ci
+      # already passed for this commit.
+      # The registry can take minutes to show a version it has just accepted,
+      # so a queued run for a later commit may try again. npm refuses to
+      # publish over an existing version (E403); that is the version being on
+      # the registry, not a failure.
+      - name: Publish
+        if: steps.check.outputs.published == 'false'
+        run: |
+          set +e
+          npm publish --provenance --access public --ignore-scripts 2>&1 | tee publish.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          if [ "$rc" -ne 0 ] && grep -qE "E403|EPUBLISHCONFLICT|cannot publish over|previously published" publish.log; then
+            echo "::notice title=Already published::The registry already has this version; nothing to do."
+            exit 0
+          fi
+          exit "$rc"
