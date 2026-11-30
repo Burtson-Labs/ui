@@ -282,6 +282,36 @@ test.describe('docs pages', () => {
       expect(errors).toEqual([]);
     });
   }
+  test('brand themes page applies each brand and does not scroll sideways', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    page.on('console', (m) => {
+      if (m.type() === 'error') errors.push(m.text());
+    });
+    await page.goto('/docs/brand-themes');
+    await page.getByRole('heading', { level: 1, name: 'Brand themes' }).waitFor();
+    const backgrounds = await page.evaluate(() =>
+      Object.fromEntries(
+        ['bandit', 'stealth', 'burtson', 'enterprise'].map((b) => [
+          b,
+          getComputedStyle(document.querySelector(`[data-testid="brand-sample-${b}"]`)!)
+            .backgroundColor,
+        ]),
+      ),
+    );
+    // Light mode (the default here): the brief's page backgrounds.
+    expect(backgrounds).toEqual({
+      bandit: 'rgb(250, 251, 249)',
+      stealth: 'rgb(244, 243, 239)',
+      burtson: 'rgb(246, 244, 238)',
+      enterprise: 'rgb(255, 255, 255)',
+    });
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow, 'document scrolls sideways').toBeLessThanOrEqual(0);
+    expect(errors).toEqual([]);
+  });
   for (const section of SECTIONS) {
     test(`matrix ${section} has no horizontal overflow`, async ({ page }) => {
       await page.goto(matrix(section));

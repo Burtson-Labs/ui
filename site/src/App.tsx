@@ -18,6 +18,7 @@ import {
 
 import { AccentPicker } from './accent';
 import { AiAgents } from './agents';
+import { BrandThemes } from './brand-themes';
 import { DesignLanguage } from './design-language';
 import { components } from './docs';
 import { ComponentPage, Home, Installation, Mui, NotFound, Primitives, Theming } from './pages';
@@ -33,6 +34,7 @@ const guides = [
   { href: '/docs/installation', title: 'Installation' },
   { href: '/docs/ai-agents', title: 'Use with AI agents' },
   { href: '/docs/theming', title: 'Theming' },
+  { href: '/docs/brand-themes', title: 'Brand themes' },
   { href: '/docs/design-language', title: 'Design language' },
   { href: '/docs/mui', title: 'Using with MUI' },
   { href: '/docs/primitives', title: 'Primitives' },
@@ -86,6 +88,7 @@ function route(path: string) {
   if (clean === '/docs/ai-agents') return <AiAgents />;
   if (clean === '/docs/design-language') return <DesignLanguage />;
   if (clean === '/docs/theming') return <Theming />;
+  if (clean === '/docs/brand-themes') return <BrandThemes />;
   if (clean === '/docs/mui') return <Mui />;
   if (clean === '/docs/primitives') return <Primitives />;
   if (clean === '/docs/recipes/chat') return <ChatRecipe />;
@@ -105,13 +108,15 @@ export function App() {
     const doc = components.find((c) => path.endsWith(`/components/${c.name}`));
     document.title = doc
       ? `${doc.title} · Burtson UI`
-      : path.startsWith('/docs/design-language')
-        ? 'Design language · Burtson UI'
-        : path.startsWith('/docs/recipes/chat')
-          ? 'Build a chat app · Burtson UI'
-          : path.startsWith('/docs/ai-agents')
-            ? 'Use with AI agents · Burtson UI'
-            : 'Burtson UI';
+      : path.startsWith('/docs/brand-themes')
+        ? 'Brand themes · Burtson UI'
+        : path.startsWith('/docs/design-language')
+          ? 'Design language · Burtson UI'
+          : path.startsWith('/docs/recipes/chat')
+            ? 'Build a chat app · Burtson UI'
+            : path.startsWith('/docs/ai-agents')
+              ? 'Use with AI agents · Burtson UI'
+              : 'Burtson UI';
     if (previousPath.current !== path) {
       document.getElementById('main')?.focus({ preventScroll: true });
       previousPath.current = path;

@@ -63,6 +63,7 @@ export function DocsSearch() {
               ['Installation', '/docs/installation'],
               ['Use with AI agents', '/docs/ai-agents'],
               ['Theming', '/docs/theming'],
+              ['Brand themes', '/docs/brand-themes'],
               ['Using with MUI', '/docs/mui'],
               ['Design language', '/docs/design-language'],
               ['Primitives', '/docs/primitives'],

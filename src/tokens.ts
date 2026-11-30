@@ -396,6 +396,308 @@ export function accentTokens(accent: string, mode: 'light' | 'dark'): AccentToke
   };
 }
 
+// ─── Brand themes ──────────────────────────────────────────────────────────
+
+/**
+ * The product brands that share this kit. Each has a light and a dark palette
+ * with every colour token filled, a corner radius and type families. The
+ * default theme (no brand) is the Burtson purple above and is unchanged;
+ * `scripts/theme.mjs` writes these to src/styles/brands.css, selected with
+ * `data-brand` on <html> or any subtree, and they compose with the light and
+ * dark switch.
+ */
+export type BrandName = 'bandit' | 'stealth' | 'burtson' | 'enterprise';
+
+export const brandNames = [
+  'bandit',
+  'stealth',
+  'burtson',
+  'enterprise',
+] as const satisfies readonly BrandName[];
+
+/** Font stacks per role. The kit does not bundle font files; apps load them. */
+export interface BrandFonts {
+  /** Headings and large display text. */
+  display: string;
+  /** Body copy and controls (`--font-sans`). */
+  body: string;
+  /** Code, commands and metadata (`--font-mono`). */
+  mono: string;
+  /** Navigation, eyebrows and small labels. */
+  label: string;
+}
+
+export interface BrandHeading {
+  fontWeight: number;
+  letterSpacing: string;
+  textTransform: 'none' | 'uppercase';
+}
+
+export interface BrandTheme {
+  name: BrandName;
+  /** Product name, for pickers and docs. */
+  label: string;
+  light: Palette;
+  dark: Palette;
+  /** The base radius (`--radius`); the scale derives from it as in `radius`. */
+  radius: string;
+  fonts: BrandFonts;
+  heading: BrandHeading;
+}
+
+/** The colours a brand's identity defines; brandPalette() derives the rest. */
+interface BrandModeSpec {
+  background: string;
+  /** In light palettes, the tinted panel colour; in dark ones, the card surface. */
+  surface: string;
+  /** Floating surfaces (dark), or the card surface when it should not be derived (light). */
+  raised?: string;
+  foreground: string;
+  muted: string;
+  border: string;
+  primary: string;
+  destructive?: string;
+}
+
+const fontBarlow = '"Barlow Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif';
+const fontNewsreader = 'Newsreader, "Iowan Old Style", Georgia, "Times New Roman", ui-serif, serif';
+
+/** Step `color` toward `target` until it reaches `ratio` against every colour in `against`. */
+function ensureContrastAll(
+  color: string,
+  against: readonly string[],
+  ratio: number,
+  target: string,
+): string {
+  let c = color;
+  for (let i = 0; i < 20 && against.some((a) => contrast(c, a) < ratio); i++)
+    c = mix(c, target, 0.1);
+  return c;
+}
+
+/** White or the dark ink, whichever the fill carries at 4.5:1 (white first on light, ink first on dark). */
+function onFill(fill: string, darkInk: string, mode: 'light' | 'dark'): string {
+  const order = mode === 'dark' ? [darkInk, '#ffffff'] : ['#ffffff', darkInk];
+  return (
+    order.find((c) => contrast(fill, c) >= 4.5) ??
+    order.sort((a, b) => contrast(fill, b) - contrast(fill, a))[0]!
+  );
+}
+
+/**
+ * A full palette from a brand's defined colours. Status colours (success,
+ * warning, info, recording) keep the kit's values; text tones are stepped
+ * until they read at 4.5:1, the field border at 3:1, on every surface they sit on.
+ */
+function brandPalette(s: BrandModeSpec, mode: 'light' | 'dark'): Palette {
+  const base = mode === 'dark' ? dark : light;
+  const isDark = mode === 'dark';
+  const white = '#ffffff';
+  const black = '#000000';
+  const toFg = isDark ? white : black;
+
+  const card = isDark ? s.surface : (s.raised ?? mix(s.background, white, 0.6));
+  const raised = isDark ? (s.raised ?? mix(s.surface, s.foreground, 0.04)) : card;
+  const surfaceMuted = isDark ? mix(s.surface, raised, 0.5) : s.surface;
+  const muted = isDark ? mix(s.surface, raised, 0.6) : s.surface;
+  const secondary = isDark ? mix(raised, s.foreground, 0.04) : mix(s.surface, s.foreground, 0.03);
+  const surfaces = [s.background, card, raised, surfaceMuted, muted];
+
+  const fg = ensureContrastAll(s.foreground, surfaces, 4.5, toFg);
+  const ink = isDark ? s.background : fg;
+  const brandText = ensureContrast(s.primary, s.background, 4.5, toFg);
+  const soft = isDark ? mix(s.background, s.primary, 0.16) : mix(card, s.primary, 0.1);
+  const softFg = ensureContrast(
+    isDark ? mix(s.primary, white, 0.72) : mix(s.primary, black, 0.55),
+    soft,
+    4.5,
+    toFg,
+  );
+  const destructive = s.destructive ?? base.destructive;
+
+  return {
+    background: s.background,
+    foreground: fg,
+    surface: card,
+    'surface-raised': raised,
+    'surface-muted': surfaceMuted,
+    card,
+    'card-foreground': fg,
+    popover: raised,
+    'popover-foreground': fg,
+    primary: s.primary,
+    'primary-foreground': onFill(s.primary, ink, mode),
+    secondary,
+    'secondary-foreground': ensureContrast(
+      mix(s.foreground, secondary, isDark ? 0.06 : 0.08),
+      secondary,
+      4.5,
+      toFg,
+    ),
+    muted,
+    'muted-foreground': ensureContrastAll(s.muted, [s.background, card, muted], 4.5, toFg),
+    accent: soft,
+    'accent-foreground': softFg,
+    destructive,
+    'destructive-foreground': s.destructive
+      ? onFill(destructive, ink, mode)
+      : base['destructive-foreground'],
+    success: base.success,
+    'success-foreground': base['success-foreground'],
+    warning: base.warning,
+    'warning-foreground': base['warning-foreground'],
+    info: base.info,
+    'info-foreground': base['info-foreground'],
+    recording: base.recording,
+    'recording-foreground': base['recording-foreground'],
+    border: s.border,
+    'border-strong': mix(s.border, s.foreground, isDark ? 0.12 : 0.14),
+    input: ensureContrastAll(mix(s.border, s.foreground, 0.35), surfaces, 3, s.foreground),
+    ring: brandText,
+    brand: brandText,
+    'brand-hover': isDark ? mix(brandText, white, 0.18) : mix(brandText, black, 0.14),
+    'brand-soft': soft,
+    'brand-soft-foreground': softFg,
+    code: isDark ? mix(s.background, black, 0.35) : mix(s.foreground, black, 0.15),
+    'code-foreground': isDark ? s.foreground : mix(s.background, white, 0.5),
+  };
+}
+
+const brandSpecs: Record<
+  BrandName,
+  Omit<BrandTheme, 'light' | 'dark'> & { light: BrandModeSpec; dark: BrandModeSpec }
+> = {
+  // Bandit "Signal": banditailabs.com and the Bandit apps.
+  bandit: {
+    name: 'bandit',
+    label: 'Bandit',
+    light: {
+      background: '#fafbf9',
+      surface: '#f0f3ef',
+      foreground: '#172622',
+      muted: '#56665f',
+      border: '#dbe1db',
+      primary: '#126958',
+    },
+    dark: {
+      background: '#0e1013',
+      surface: '#14171b',
+      raised: '#1b1f24',
+      foreground: '#e6e9ee',
+      muted: '#98a1ad',
+      border: '#2a2f36',
+      primary: '#65d3bd',
+    },
+    radius: '0.625rem',
+    fonts: { display: fontSans, body: fontSans, mono: fontMono, label: fontBarlow },
+    heading: { fontWeight: 600, letterSpacing: '-0.025em', textTransform: 'none' },
+  },
+  // Stealth "Forge": graphite and brass. The light palette is for docs.
+  stealth: {
+    name: 'stealth',
+    label: 'Stealth',
+    light: {
+      background: '#f4f3ef',
+      surface: mix('#f4f3ef', '#16181b', 0.045),
+      foreground: '#16181b',
+      muted: mix('#16181b', '#f4f3ef', 0.38),
+      border: mix('#f4f3ef', '#16181b', 0.13),
+      primary: '#7a5a22',
+    },
+    dark: {
+      background: '#111315',
+      surface: '#1a1d20',
+      raised: '#22262a',
+      foreground: '#eceae4',
+      muted: '#a3a7a6',
+      border: '#32373d',
+      primary: '#c9a46a',
+    },
+    radius: '0.1875rem',
+    fonts: { display: fontBarlow, body: fontSans, mono: fontMono, label: fontBarlow },
+    heading: { fontWeight: 600, letterSpacing: '0.01em', textTransform: 'uppercase' },
+  },
+  // Burtson Labs "Fieldnotes": burtson.ai. Rust is the destructive colour.
+  burtson: {
+    name: 'burtson',
+    label: 'Burtson Labs',
+    light: {
+      background: '#f6f4ee',
+      surface: '#ece8dd',
+      foreground: '#1d2420',
+      muted: '#5a615c',
+      border: '#d6d2c6',
+      primary: '#1f5c4f',
+      destructive: '#a74c2f',
+    },
+    dark: {
+      background: '#121412',
+      surface: '#1b1e1b',
+      foreground: '#ece8dd',
+      muted: '#a3a89f',
+      border: '#2e332e',
+      primary: '#7cc4ad',
+    },
+    radius: '0.125rem',
+    fonts: { display: fontNewsreader, body: fontSans, mono: fontMono, label: fontMono },
+    heading: { fontWeight: 500, letterSpacing: '-0.01em', textTransform: 'none' },
+  },
+  // Bandit Enterprise console "Control".
+  enterprise: {
+    name: 'enterprise',
+    label: 'Bandit Enterprise',
+    light: {
+      background: '#ffffff',
+      surface: '#f2f7f8',
+      foreground: '#102d34',
+      muted: '#506871',
+      border: '#d6e2e5',
+      primary: '#066c78',
+      destructive: '#a64232',
+    },
+    dark: {
+      background: '#0d1a1e',
+      surface: '#13252a',
+      foreground: '#e3eef0',
+      muted: '#93aab0',
+      border: '#23393f',
+      primary: '#5cc2cf',
+    },
+    radius: '0.5rem',
+    fonts: { display: fontSans, body: fontSans, mono: fontMono, label: fontSans },
+    heading: { fontWeight: 600, letterSpacing: '-0.02em', textTransform: 'none' },
+  },
+};
+
+/** Every brand theme: palettes for both modes, radius and fonts. */
+export const brandThemes: Record<BrandName, BrandTheme> = Object.fromEntries(
+  brandNames.map((name) => {
+    const spec = brandSpecs[name];
+    return [
+      name,
+      { ...spec, light: brandPalette(spec.light, 'light'), dark: brandPalette(spec.dark, 'dark') },
+    ];
+  }),
+) as Record<BrandName, BrandTheme>;
+
+export function isBrandName(value: unknown): value is BrandName {
+  return typeof value === 'string' && (brandNames as readonly string[]).includes(value);
+}
+
+/** A brand's palette for a mode; `getBrandPalette('bandit', 'dark').primary` is `#65d3bd`. */
+export function getBrandPalette(brandName: BrandName, mode: 'light' | 'dark'): Palette {
+  const theme = brandThemes[brandName];
+  if (!theme) throw new Error(`Unknown brand: ${String(brandName)}`);
+  return theme[mode];
+}
+
+/** The radius scale for a brand, in the same steps as `radius` (xs 0.6×, sm 0.8×, md, lg 1.2×, xl 1.6×). */
+export function brandRadius(brandName: BrandName): { [K in keyof typeof radius]: string } {
+  const base = parseFloat(brandThemes[brandName].radius);
+  const rem = (f: number) => `${+(base * f).toFixed(4)}rem`;
+  return { xs: rem(0.6), sm: rem(0.8), md: rem(1), lg: rem(1.2), xl: rem(1.6), full: radius.full };
+}
+
 export const tokens = {
   brand,
   light,
@@ -409,5 +711,6 @@ export const tokens = {
   easing,
   fontSans,
   fontMono,
+  brandThemes,
 } as const;
 export default tokens;

@@ -46,6 +46,12 @@ const routes = [
       'Colour, radius, shadow and motion tokens, generated into CSS variables for Tailwind, the registry and MUI.',
   },
   {
+    path: '/docs/brand-themes',
+    title: 'Brand themes · Burtson UI',
+    description:
+      'Light and dark palettes, radius and fonts for Bandit, Stealth, Burtson Labs and Bandit Enterprise, selected with data-brand, for Tailwind and MUI.',
+  },
+  {
     path: '/docs/mui',
     title: 'Using with MUI · Burtson UI',
     description:

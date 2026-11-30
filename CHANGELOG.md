@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+### Brand themes
+
+- New: brand themes for **Bandit**, **Stealth**, **Burtson Labs** and **Bandit Enterprise**,
+  each with a light and a dark palette (every colour token filled), a radius and display, body,
+  mono and label font stacks. Import `@burtson-labs/ui/brands.css` after the theme and set
+  `data-brand="bandit|stealth|burtson|enterprise"` on `<html>` or a subtree; it composes with
+  `class="dark"` and `data-theme="dark"`. Font files are not included.
+- New: `brandThemes`, `brandNames`, `getBrandPalette(brand, mode)`, `brandRadius(brand)` and
+  `isBrandName()` in `@burtson-labs/ui/tokens`, and a `brand` option for `createBurtsonTheme`,
+  `burtsonThemeOptions` and `burtsonPalette` in `@burtson-labs/ui/mui`.
+- `scripts/theme.mjs` writes `src/styles/brands.css` alongside `theme.css`, and `--check`
+  covers both. Without `data-brand` nothing changes: `theme.css` is byte-identical to 0.20.0.
+- Docs: a Brand themes page (usage, swatches per brand, brand-mark rules) on the site and in
+  `docs/brand-themes.md`.
+
 ## 0.20.0
 
 ### Admin console building blocks

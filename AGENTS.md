@@ -11,7 +11,7 @@ This is `@burtson-labs/ui`: React components for Burtson Labs products, publishe
 | `src/components/<name>.tsx`  | One file per component. Also the registry source, so keep imports relative (`../lib/utils`, `./button`)                       |
 | `src/primitives/`            | Burtson Labs' own behaviour primitives (headless; focus, dismissal, positioning, menus, selects…). Design notes in its README |
 | `src/lib/`                   | `cn()`, focus and touch-target classes, media queries, safe URLs                                                              |
-| `src/tokens.ts`              | Design tokens; `npm run theme` regenerates `theme.css`                                                                        |
+| `src/tokens.ts`              | Design tokens and brand themes; `npm run theme` regenerates `theme.css` and `brands.css`                                      |
 | `src/mui/`                   | MUI theme adapter (`createBurtsonTheme`)                                                                                      |
 | `site/src/docs.ts`           | The component list: name, title, one-line description                                                                         |
 | `site/src/usage.ts`          | When to use, when not to, accessibility notes per component                                                                   |

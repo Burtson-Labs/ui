@@ -43,7 +43,7 @@ const demos: Record<string, React.ReactElement> = Object.fromEntries(
 );
 const source = (name: string) => demoSources[`./demos/${name}.tsx`]?.() ?? Promise.resolve('');
 
-function H1({ children, lead }: { children: React.ReactNode; lead?: React.ReactNode }) {
+export function H1({ children, lead }: { children: React.ReactNode; lead?: React.ReactNode }) {
   return (
     <header className="mb-8 grid gap-2">
       <h1 className="text-3xl font-semibold tracking-tight">{children}</h1>
@@ -52,11 +52,11 @@ function H1({ children, lead }: { children: React.ReactNode; lead?: React.ReactN
   );
 }
 
-function H2({ children }: { children: React.ReactNode }) {
+export function H2({ children }: { children: React.ReactNode }) {
   return <h2 className="mt-10 mb-3 text-xl font-semibold tracking-tight">{children}</h2>;
 }
 
-function P({ children }: { children: React.ReactNode }) {
+export function P({ children }: { children: React.ReactNode }) {
   return (
     <p className="mb-4 leading-7 text-muted-foreground [&_code]:font-mono [&_code]:text-foreground">
       {children}

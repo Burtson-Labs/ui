@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds dist/: ESM modules (one file per source module, so apps only bundle
-// the components they import), .d.ts files, theme.css and the precompiled
+// the components they import), .d.ts files, theme.css, brands.css and the precompiled
 // styles.css.
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -79,6 +79,7 @@ writeFileSync(
   `/*! @burtson-labs/ui ${pkg.version} theme-init. Load in <head>, before CSS: <script src=".../theme-init.js" data-storage-key="bl-theme"></script> */\n${themeInitFile()}\n`,
 );
 copyFileSync(join(ROOT, 'src/styles/theme.css'), join(ROOT, 'dist/theme.css'));
+copyFileSync(join(ROOT, 'src/styles/brands.css'), join(ROOT, 'dist/brands.css'));
 run(join(ROOT, 'node_modules/.bin/tailwindcss'), [
   '-i',
   'src/styles/standalone.css',

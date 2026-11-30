@@ -127,6 +127,10 @@ and remaining workflow gaps.
 
 [`src/tokens.ts`](src/tokens.ts) is the single source of colour, radius and type. It generates `theme.css` (the CSS variables, with shadcn names plus `brand`, `brand-soft`, `success` and `warning`), feeds the registry's theme item, and drives the MUI adapter. Light is the default; add `class="dark"` or `data-theme="dark"` to `<html>` for dark.
 
+### Brand themes
+
+Bandit, Stealth, Burtson Labs and Bandit Enterprise each have a light and a dark palette, a radius and type families in `brandThemes`. Import `@burtson-labs/ui/brands.css` after the theme and set `data-brand="bandit|stealth|burtson|enterprise"` on `<html>`; it composes with the dark switch. MUI: `createBurtsonTheme({ brand: 'bandit', mode: 'dark' })`. Fonts are not bundled. See [docs/brand-themes.md](docs/brand-themes.md).
+
 ### MUI apps
 
 Most Burtson Labs apps run MUI today. They can share the palette now and adopt components one screen at a time:

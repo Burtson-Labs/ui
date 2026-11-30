@@ -110,6 +110,7 @@ ${install}
 - [Use with AI agents](${SITE}/docs/ai-agents.md): rules to paste into CLAUDE.md or AGENTS.md, shadcn registry and MCP setup, the Agent Skill, example prompts
 - [Installation](${SITE}/docs/installation): package, Tailwind setup, registry
 - [Theming](${SITE}/docs/theming): colour, radius, shadow and motion tokens
+- [Brand themes](${SITE}/docs/brand-themes): Bandit, Stealth, Burtson Labs and Bandit Enterprise palettes via \`data-brand\` and \`@burtson-labs/ui/brands.css\`
 - [Using with MUI](${SITE}/docs/mui): createBurtsonTheme for MUI apps
 - [Build a chat app](${SITE}/docs/recipes/chat): history, attachments, streaming, voice notes
 - [All components in one file](${SITE}/llms-full.txt)

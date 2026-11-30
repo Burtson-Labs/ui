@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Writes src/styles/theme.css from src/tokens.ts. Run with --check in CI to
-// fail when someone edits one without the other.
+// Writes src/styles/theme.css and src/styles/brands.css from src/tokens.ts.
+// Run with --check in CI to fail when someone edits one without the other.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,8 +9,20 @@ import { fail, say } from './log.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'src/styles/theme.css');
-const { light, dark, radius, shadow, motion, duration, easing, fontSans, fontMono } =
-  await import('../src/tokens.ts');
+const BRANDS_OUT = join(ROOT, 'src/styles/brands.css');
+const {
+  light,
+  dark,
+  radius,
+  shadow,
+  motion,
+  duration,
+  easing,
+  fontSans,
+  fontMono,
+  brandNames,
+  brandThemes,
+} = await import('../src/tokens.ts');
 
 const vars = (palette, indent) =>
   Object.entries(palette)
@@ -160,13 +172,80 @@ ${Object.entries(motion.keyframes)
 }
 `;
 
+// Brand themes: a separate stylesheet, so theme.css (the default Burtson
+// theme) is unchanged for apps that do not opt in. `html[...]` outranks
+// theme.css's `:root` whatever the import order; the dark selectors (two
+// classes or attributes) outrank both `.dark` and the light brand block.
+const darkScopes = ['.dark', "[data-theme='dark']"];
+const brandBlock = (name) => {
+  const t = brandThemes[name];
+  const sel = `[data-brand='${name}']`;
+  const fonts = [
+    `  --radius: ${t.radius};`,
+    `  --font-display: ${t.fonts.display};`,
+    `  --font-sans: ${t.fonts.body};`,
+    `  --font-mono: ${t.fonts.mono};`,
+    `  --font-label: ${t.fonts.label};`,
+  ].join('\n');
+  const darkSel = [
+    ...darkScopes.map((d) => `${d}${sel}`),
+    ...darkScopes.map((d) => `${d} ${sel}`),
+    ...darkScopes.map((d) => `${sel} ${d}`),
+  ].join(',\n');
+  return `/* ${t.label} */
+html${sel},
+${sel} {
+${vars(t.light, '  ')}
+${fonts}
+  color-scheme: light;
+}
+
+${darkSel} {
+${vars(t.dark, '  ')}
+  color-scheme: dark;
+}`;
+};
+
+const brandsCss = `/*
+ * Burtson UI brand themes. Generated from src/tokens.ts by scripts/theme.mjs;
+ * edit the tokens, not this file.
+ *
+ * Import after the theme (Tailwind) or the precompiled stylesheet:
+ *
+ *   @import '@burtson-labs/ui/theme.css';
+ *   @import '@burtson-labs/ui/brands.css';
+ *
+ * Then put data-brand="${brandNames.join('|')}" on <html> or any subtree.
+ * It composes with the light and dark switch (class="dark" or
+ * data-theme="dark"). Without data-brand the default Burtson theme applies.
+ * Font files are not included; load the families named in --font-display,
+ * --font-sans, --font-mono and --font-label yourself.
+ */
+
+${brandNames.map(brandBlock).join('\n\n')}
+`;
+
+const outputs = [
+  [OUT, css, 'src/styles/theme.css'],
+  [BRANDS_OUT, brandsCss, 'src/styles/brands.css'],
+];
 if (process.argv.includes('--check')) {
-  if (readFileSync(OUT, 'utf8') !== css) {
-    fail('src/styles/theme.css is stale; run npm run theme');
-    process.exit(1);
+  let stale = false;
+  for (const [file, text, label] of outputs) {
+    let current = '';
+    try {
+      current = readFileSync(file, 'utf8');
+    } catch {
+      /* Missing counts as stale. */
+    }
+    if (current !== text) {
+      fail(`${label} is stale; run npm run theme`);
+      stale = true;
+    }
   }
-  say('theme.css matches tokens.ts');
+  if (stale) process.exit(1);
+  say('theme.css and brands.css match tokens.ts');
 } else {
-  writeFileSync(OUT, css);
-  say('wrote src/styles/theme.css');
+  for (const [file, text] of outputs) writeFileSync(file, text);
+  say('wrote src/styles/theme.css and src/styles/brands.css');
 }

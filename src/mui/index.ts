@@ -6,6 +6,7 @@
  *   import { createBurtsonTheme } from '@burtson-labs/ui/mui';
  *   <ThemeProvider theme={createBurtsonTheme('dark')}>…</ThemeProvider>
  *   <ThemeProvider theme={createBurtsonTheme({ mode: 'dark', accent: '#2563eb', density: 'compact' })}>
+ *   <ThemeProvider theme={createBurtsonTheme({ brand: 'bandit', mode: 'light' })}>
  *
  * MUI is an adapter here: every colour, radius, shadow and timing comes from
  * the Burtson tokens, and the component overrides give MUI controls the same
@@ -16,15 +17,18 @@ import { createTheme, type Shadows, type Theme, type ThemeOptions } from '@mui/m
 
 import {
   accentTokens,
+  type BrandName,
+  brandRadius,
+  brandThemes,
   contrast,
   dark,
   duration,
   easing,
-  fontMono,
-  fontSans,
+  fontMono as defaultFontMono,
+  fontSans as defaultFontSans,
   light,
   type Palette,
-  radius,
+  radius as defaultRadius,
   shadow,
 } from '../tokens';
 
@@ -33,6 +37,12 @@ export type BurtsonDensity = 'comfortable' | 'compact';
 
 export interface BurtsonThemeConfig {
   mode?: BurtsonMode;
+  /**
+   * A product brand (`bandit`, `stealth`, `burtson`, `enterprise`): its palette,
+   * radius and fonts replace the default Burtson theme. `accent` and `palette`
+   * still apply on top.
+   */
+  brand?: BrandName;
   /** Any hex colour; primary, brand, soft and ring tones are derived with contrast kept. */
   accent?: string;
   /** `compact` for admin and data-dense screens: smaller controls, dense lists and tables. */
@@ -46,7 +56,7 @@ const px = (rem: string) => Math.round(parseFloat(rem) * 16);
 /** The full token palette for a config: base mode, accent-derived brand tones, then explicit overrides. */
 export function burtsonPalette(config: BurtsonThemeConfig = {}): Palette {
   const mode = config.mode ?? 'dark';
-  const base = mode === 'dark' ? dark : light;
+  const base = config.brand ? brandThemes[config.brand][mode] : mode === 'dark' ? dark : light;
   return {
     ...base,
     ...(config.accent ? accentTokens(config.accent, mode) : {}),
@@ -80,6 +90,19 @@ export function burtsonThemeOptions(
   const mode = config.mode ?? 'dark';
   const compact = config.density === 'compact';
   const p = burtsonPalette(config);
+  const brandTheme = config.brand ? brandThemes[config.brand] : undefined;
+  const radius = config.brand ? brandRadius(config.brand) : defaultRadius;
+  const fontSans = brandTheme?.fonts.body ?? defaultFontSans;
+  const fontMono = brandTheme?.fonts.mono ?? defaultFontMono;
+  const heading = (fontWeight: number, letterSpacing: string) =>
+    brandTheme
+      ? {
+          fontFamily: brandTheme.fonts.display,
+          fontWeight: brandTheme.heading.fontWeight,
+          letterSpacing: brandTheme.heading.letterSpacing,
+          textTransform: brandTheme.heading.textTransform,
+        }
+      : { fontWeight, letterSpacing };
   const focusRing = `0 0 0 3px color-mix(in srgb, ${p.ring} 24%, transparent)`;
   return {
     palette: {
@@ -106,10 +129,10 @@ export function burtsonThemeOptions(
       fontFamily: fontSans,
       fontSize: compact ? 13 : 14,
       button: { textTransform: 'none', fontWeight: 600, letterSpacing: '-0.01em' },
-      h1: { fontWeight: 700, letterSpacing: '-0.03em' },
-      h2: { fontWeight: 700, letterSpacing: '-0.025em' },
-      h3: { fontWeight: 650, letterSpacing: '-0.02em' },
-      h4: { fontWeight: 650, letterSpacing: '-0.015em' },
+      h1: heading(700, '-0.03em'),
+      h2: heading(700, '-0.025em'),
+      h3: heading(650, '-0.02em'),
+      h4: heading(650, '-0.015em'),
       h5: { fontWeight: 600 },
       h6: { fontWeight: 600 },
       overline: { fontWeight: 600, letterSpacing: '0.08em' },
@@ -319,7 +342,7 @@ export function burtsonThemeOptions(
 }
 
 /**
- * `createBurtsonTheme('dark')` or `createBurtsonTheme({ mode, accent, density })`,
+ * `createBurtsonTheme('dark')` or `createBurtsonTheme({ mode, brand, accent, density })`,
  * then any MUI overrides, merged in order.
  */
 export function createBurtsonTheme(
