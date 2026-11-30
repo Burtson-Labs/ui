@@ -78,28 +78,49 @@ export interface StatStripProps extends Omit<React.ComponentProps<typeof Card>, 
    * `href` and the figure's content as children.
    */
   renderLink?: (href: string, children: React.ReactNode, className: string) => React.ReactNode;
+  /** Columns from 640px up (default: one per figure). Below 640px the strip uses two. */
+  columns?: number;
 }
 
 /**
  * Up to four headline figures in one card, side by side: the phone form of a
- * row of StatCards, which would otherwise stack into a screen of boxes. A
- * figure with `href` or `onSelect` is a target.
+ * row of StatCards, which would otherwise stack into a screen of boxes. Below
+ * 640px it wraps to two columns (an odd last figure spans both). A figure
+ * with `href` or `onSelect` is a target.
  */
 const StatStrip = React.forwardRef<HTMLDivElement, StatStripProps>(function StatStrip(
-  { stats, renderLink, className, ...props },
+  { stats, renderLink, columns, className, style, ...props },
   ref,
 ) {
+  const wide = Math.max(1, Math.floor(columns ?? stats.length));
+  const narrow = Math.min(2, wide);
   const cell = cn(
-    'grid min-w-0 content-start px-3 py-3 text-left first:rounded-l-[inherit] last:rounded-r-[inherit]',
+    // Dividers are 1px shadows on each figure's left and top edge; the card
+    // clips the ones on its outer edges, so they stay right however the
+    // figures wrap, on every card variant.
+    'grid min-w-0 content-start px-3 py-3 text-left shadow-[-1px_0_0_0_var(--border),0_-1px_0_0_var(--border)]',
+    'max-sm:[&:last-child:nth-child(odd)]:col-span-2',
     focusRingClasses,
     'focus-visible:outline-offset-[-2px]',
   );
   const interactive = cn(cell, 'transition-colors hover:bg-muted/60 active:bg-muted');
   return (
-    <Card ref={ref} data-slot="stat-strip" className={cn('gap-0 py-0', className)} {...props}>
+    <Card
+      ref={ref}
+      data-slot="stat-strip"
+      className={cn('gap-0 overflow-hidden py-0', className)}
+      style={
+        {
+          '--bl-stat-columns': String(wide),
+          '--bl-stat-columns-narrow': String(narrow),
+          ...style,
+        } as React.CSSProperties
+      }
+      {...props}
+    >
       <div
-        className="grid divide-x divide-border"
-        style={{ gridTemplateColumns: `repeat(${Math.max(1, stats.length)}, minmax(0, 1fr))` }}
+        data-slot="stat-strip-grid"
+        className="grid grid-cols-[repeat(var(--bl-stat-columns-narrow),minmax(0,1fr))] sm:grid-cols-[repeat(var(--bl-stat-columns),minmax(0,1fr))]"
       >
         {stats.map((s, i) => {
           const body = (

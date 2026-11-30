@@ -699,10 +699,18 @@
     {
       "name": "StatStrip",
       "kind": "component",
-      "description": "Up to four headline figures in one card, side by side: the phone form of a\nrow of StatCards, which would otherwise stack into a screen of boxes. A\nfigure with `href` or `onSelect` is a target.",
+      "description": "Up to four headline figures in one card, side by side: the phone form of a\nrow of StatCards, which would otherwise stack into a screen of boxes. Below\n640px it wraps to two columns (an odd last figure spans both). A figure\nwith `href` or `onSelect` is a target.",
       "signatures": [],
       "type": null,
       "props": [
+        {
+          "name": "columns",
+          "type": "number | undefined",
+          "required": false,
+          "default": null,
+          "description": "Columns from 640px up (default: one per figure). Below 640px the strip uses two.",
+          "native": false
+        },
         {
           "name": "density",
           "type": "\"default\" | \"compact\" | \"roomy\" | null | undefined",
@@ -1075,6 +1083,14 @@
       "signatures": [],
       "type": "StatStripProps",
       "props": [
+        {
+          "name": "columns",
+          "type": "number | undefined",
+          "required": false,
+          "default": null,
+          "description": "Columns from 640px up (default: one per figure). Below 640px the strip uses two.",
+          "native": false
+        },
         {
           "name": "density",
           "type": "\"default\" | \"compact\" | \"roomy\" | null | undefined",

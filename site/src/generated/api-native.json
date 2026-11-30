@@ -18887,6 +18887,1358 @@
     "description": "",
     "native": true
   },
+  "1981e17fe296f25d": {
+    "name": "onAbort",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "529c2e5d178df499": {
+    "name": "onAbortCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "e77eeaed8fc3f0ad": {
+    "name": "onAnimationEnd",
+    "type": "React.AnimationEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "68171d14ecfaa056": {
+    "name": "onAnimationEndCapture",
+    "type": "React.AnimationEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "b42ac837ea894e83": {
+    "name": "onAnimationIteration",
+    "type": "React.AnimationEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "7df3afe3fc96986f": {
+    "name": "onAnimationIterationCapture",
+    "type": "React.AnimationEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "8a2084063be70a5a": {
+    "name": "onAnimationStart",
+    "type": "React.AnimationEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "abfa734381b93a67": {
+    "name": "onAnimationStartCapture",
+    "type": "React.AnimationEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "bc8f82b855a612ea": {
+    "name": "onAuxClick",
+    "type": "React.MouseEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "c0ebcf5f63578af0": {
+    "name": "onAuxClickCapture",
+    "type": "React.MouseEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "9ea82c0f92018224": {
+    "name": "onBeforeInput",
+    "type": "React.InputEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "e1ac92a1fb80a2d1": {
+    "name": "onBeforeInputCapture",
+    "type": "React.InputEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "31c79ec2d519d0da": {
+    "name": "onBeforeToggle",
+    "type": "React.ToggleEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "c9746d6d5c2c5220": {
+    "name": "onBlur",
+    "type": "React.FocusEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "04e6d7e4e1b604d2": {
+    "name": "onBlurCapture",
+    "type": "React.FocusEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "b1cf0e54c89d9dd1": {
+    "name": "onCanPlay",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "0a79548d2a4505ab": {
+    "name": "onCanPlayCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "a24714dc90f9c717": {
+    "name": "onCanPlayThrough",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "6e79f0b86b946038": {
+    "name": "onCanPlayThroughCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "a4be0756bf17baf6": {
+    "name": "onChange",
+    "type": "React.ChangeEventHandler<HTMLDListElement, Element> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "89675136f68066bb": {
+    "name": "onChangeCapture",
+    "type": "React.ChangeEventHandler<HTMLDListElement, Element> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "2c1c1a847d0cafde": {
+    "name": "onClick",
+    "type": "React.MouseEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "37dec09e7ce288d3": {
+    "name": "onClickCapture",
+    "type": "React.MouseEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "023a09ccf99cb568": {
+    "name": "onCompositionEnd",
+    "type": "React.CompositionEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "0dcb22e02503e2f3": {
+    "name": "onCompositionEndCapture",
+    "type": "React.CompositionEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "26d9e8cdcf59713e": {
+    "name": "onCompositionStart",
+    "type": "React.CompositionEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "b1cfd122b6cb89e7": {
+    "name": "onCompositionStartCapture",
+    "type": "React.CompositionEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "6c9c838f01579d9c": {
+    "name": "onCompositionUpdate",
+    "type": "React.CompositionEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "eddbfc55f1b698be": {
+    "name": "onCompositionUpdateCapture",
+    "type": "React.CompositionEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "810ac2bcc451c3b7": {
+    "name": "onContextMenu",
+    "type": "React.MouseEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "89b4e94238351eb6": {
+    "name": "onContextMenuCapture",
+    "type": "React.MouseEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "f2b13d173a7d3d83": {
+    "name": "onCopy",
+    "type": "React.ClipboardEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "4ee8c939a73ab32a": {
+    "name": "onCopyCapture",
+    "type": "React.ClipboardEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "ce4486495dd0d08d": {
+    "name": "onCut",
+    "type": "React.ClipboardEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "926dd0b4a5dee260": {
+    "name": "onCutCapture",
+    "type": "React.ClipboardEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "730a9809d9cc46ac": {
+    "name": "onDoubleClick",
+    "type": "React.MouseEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "eecc556e2ce7ea44": {
+    "name": "onDoubleClickCapture",
+    "type": "React.MouseEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "663cb11c5bc19e27": {
+    "name": "onDrag",
+    "type": "React.DragEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "e2953301cc06d5e6": {
+    "name": "onDragCapture",
+    "type": "React.DragEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "4168807db850c9ff": {
+    "name": "onDragEnd",
+    "type": "React.DragEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "93b73df782d359ba": {
+    "name": "onDragEndCapture",
+    "type": "React.DragEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "a6be16fb51123319": {
+    "name": "onDragEnter",
+    "type": "React.DragEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "02981fa22ee45d56": {
+    "name": "onDragEnterCapture",
+    "type": "React.DragEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "73aa774397af7943": {
+    "name": "onDragExit",
+    "type": "React.DragEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "f5f1382550e5ac59": {
+    "name": "onDragExitCapture",
+    "type": "React.DragEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "ce6e7f4e826cf656": {
+    "name": "onDragLeave",
+    "type": "React.DragEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "f42913304b62a61a": {
+    "name": "onDragLeaveCapture",
+    "type": "React.DragEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "e483f57b0fc293a7": {
+    "name": "onDragOver",
+    "type": "React.DragEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "3598dede7f8620a5": {
+    "name": "onDragOverCapture",
+    "type": "React.DragEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "2f42a47a0b8dfddb": {
+    "name": "onDragStart",
+    "type": "React.DragEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "f32b914551ce09ff": {
+    "name": "onDragStartCapture",
+    "type": "React.DragEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "b69d3cde60f008ff": {
+    "name": "onDrop",
+    "type": "React.DragEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "5780a3a9e17881ef": {
+    "name": "onDropCapture",
+    "type": "React.DragEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "a3540950113e3adb": {
+    "name": "onDurationChange",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "28dd4bc4d4fd2129": {
+    "name": "onDurationChangeCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "5285fd531fee8215": {
+    "name": "onEmptied",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "fc4178b6a6e58844": {
+    "name": "onEmptiedCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "1a97d2c28883bdb2": {
+    "name": "onEncrypted",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "7a5e8637864faa3b": {
+    "name": "onEncryptedCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "b9982ebee4697d07": {
+    "name": "onEnded",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "ddcbb768d3abd2a6": {
+    "name": "onEndedCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "47027adf1e431f79": {
+    "name": "onError",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "9d846cc969ad9361": {
+    "name": "onErrorCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "fe78256234b5fb66": {
+    "name": "onFocus",
+    "type": "React.FocusEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "d99fc4ff4bc0cdf2": {
+    "name": "onFocusCapture",
+    "type": "React.FocusEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "3058fb39151b1451": {
+    "name": "onGotPointerCapture",
+    "type": "React.PointerEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "68227240bfb0e1db": {
+    "name": "onGotPointerCaptureCapture",
+    "type": "React.PointerEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "d9ed7d431432a7ea": {
+    "name": "onInput",
+    "type": "React.InputEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "d42822aa7841fcb5": {
+    "name": "onInputCapture",
+    "type": "React.InputEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "99e563e620420a19": {
+    "name": "onInvalid",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "31ee1c9689fbbec7": {
+    "name": "onInvalidCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "006aad68de9fb0e2": {
+    "name": "onKeyDown",
+    "type": "React.KeyboardEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "f3aace6421aa68d7": {
+    "name": "onKeyDownCapture",
+    "type": "React.KeyboardEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "7197dfdcb6218a8d": {
+    "name": "onKeyPress",
+    "type": "React.KeyboardEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "387d562ed8738767": {
+    "name": "onKeyPressCapture",
+    "type": "React.KeyboardEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "32d471ef082aaf84": {
+    "name": "onKeyUp",
+    "type": "React.KeyboardEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "9f2c6d9160ad0a24": {
+    "name": "onKeyUpCapture",
+    "type": "React.KeyboardEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "efae572ee40c65d9": {
+    "name": "onLoad",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "31d9fe01cba4305d": {
+    "name": "onLoadCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "3e6572ea40447f22": {
+    "name": "onLoadStart",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "5e0349e3905050a9": {
+    "name": "onLoadStartCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "d989b67dbf86678b": {
+    "name": "onLoadedData",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "65703bbaae415aed": {
+    "name": "onLoadedDataCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "35f01ec45edc460a": {
+    "name": "onLoadedMetadata",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "f84701ec1af1a456": {
+    "name": "onLoadedMetadataCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "9d73e6dc720f42cf": {
+    "name": "onLostPointerCapture",
+    "type": "React.PointerEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "c6dc948e9119626b": {
+    "name": "onLostPointerCaptureCapture",
+    "type": "React.PointerEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "138f9d2e09c23642": {
+    "name": "onMouseDown",
+    "type": "React.MouseEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "baa739b854fdae4d": {
+    "name": "onMouseDownCapture",
+    "type": "React.MouseEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "02c69e354d80e8c5": {
+    "name": "onMouseEnter",
+    "type": "React.MouseEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "69c22076d75a9758": {
+    "name": "onMouseLeave",
+    "type": "React.MouseEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "c0fa3ee245a58c77": {
+    "name": "onMouseMove",
+    "type": "React.MouseEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "6202b42d9e6c04dc": {
+    "name": "onMouseMoveCapture",
+    "type": "React.MouseEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "927e0dd1eb4f86c9": {
+    "name": "onMouseOut",
+    "type": "React.MouseEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "91738352bb8f42dc": {
+    "name": "onMouseOutCapture",
+    "type": "React.MouseEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "96111e610cd8e904": {
+    "name": "onMouseOver",
+    "type": "React.MouseEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "452a16921dade640": {
+    "name": "onMouseOverCapture",
+    "type": "React.MouseEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "86d45e9592ab0ae5": {
+    "name": "onMouseUp",
+    "type": "React.MouseEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "643e3474e7b8d7b6": {
+    "name": "onMouseUpCapture",
+    "type": "React.MouseEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "8293d040fd1c5dd7": {
+    "name": "onPaste",
+    "type": "React.ClipboardEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "b750ff8635f469c2": {
+    "name": "onPasteCapture",
+    "type": "React.ClipboardEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "2083711280078d26": {
+    "name": "onPause",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "09c2e06293895efc": {
+    "name": "onPauseCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "40d191e6c83f4fe9": {
+    "name": "onPlay",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "69267072852f0f84": {
+    "name": "onPlayCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "383d7ffaf977d663": {
+    "name": "onPlaying",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "e4d8bdbf7c4ffc65": {
+    "name": "onPlayingCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "9a7ce11c3166087f": {
+    "name": "onPointerCancel",
+    "type": "React.PointerEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "e32b2b33276789fd": {
+    "name": "onPointerCancelCapture",
+    "type": "React.PointerEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "1dac3d1d837055d7": {
+    "name": "onPointerDown",
+    "type": "React.PointerEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "bbe087e543845a47": {
+    "name": "onPointerDownCapture",
+    "type": "React.PointerEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "9a3aed6257346524": {
+    "name": "onPointerEnter",
+    "type": "React.PointerEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "8b671b0c61949bdb": {
+    "name": "onPointerLeave",
+    "type": "React.PointerEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "ccb03033b4ededde": {
+    "name": "onPointerMove",
+    "type": "React.PointerEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "ada260ac04a20263": {
+    "name": "onPointerMoveCapture",
+    "type": "React.PointerEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "13b8775f0dbab9e4": {
+    "name": "onPointerOut",
+    "type": "React.PointerEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "4dd2d6c0dbed30eb": {
+    "name": "onPointerOutCapture",
+    "type": "React.PointerEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "67123c233ce9a029": {
+    "name": "onPointerOver",
+    "type": "React.PointerEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "88288fe8d44e6671": {
+    "name": "onPointerOverCapture",
+    "type": "React.PointerEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "bfc797cc939487f5": {
+    "name": "onPointerUp",
+    "type": "React.PointerEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "2c5381baa19c49be": {
+    "name": "onPointerUpCapture",
+    "type": "React.PointerEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "cacfac7cf14cf8a5": {
+    "name": "onProgress",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "1129a781511de9f8": {
+    "name": "onProgressCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "2ba7f6ea2219bcbd": {
+    "name": "onRateChange",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "4aab38861ac8c4ff": {
+    "name": "onRateChangeCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "fb5a1e2a84c82064": {
+    "name": "onReset",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "eaf4f101d8eddd12": {
+    "name": "onResetCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "bc0ed541bb071264": {
+    "name": "onScroll",
+    "type": "React.UIEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "49c1542798f68f19": {
+    "name": "onScrollCapture",
+    "type": "React.UIEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "9eaed12f88d0c5f3": {
+    "name": "onScrollEnd",
+    "type": "React.UIEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "97bc8ca78c2c95c0": {
+    "name": "onScrollEndCapture",
+    "type": "React.UIEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "5d525e19f19f98c8": {
+    "name": "onSeeked",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "83a751f185436a53": {
+    "name": "onSeekedCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "7a96249ba56a23bb": {
+    "name": "onSeeking",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "b915294a6bbe5edf": {
+    "name": "onSeekingCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "a22674db22fe3465": {
+    "name": "onSelect",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "fc64648b8cb8e793": {
+    "name": "onSelectCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "453b590a72f1f4e5": {
+    "name": "onStalled",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "ab13344fea2a86be": {
+    "name": "onStalledCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "39505867853816aa": {
+    "name": "onSubmit",
+    "type": "React.SubmitEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "5fc06f81aef52fd1": {
+    "name": "onSubmitCapture",
+    "type": "React.SubmitEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "d2e3aa8c7b015e5c": {
+    "name": "onSuspend",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "b899d4d697599520": {
+    "name": "onSuspendCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "85698686114318ba": {
+    "name": "onTimeUpdate",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "c515830ac3f56412": {
+    "name": "onTimeUpdateCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "de0062d87b17f9cf": {
+    "name": "onToggle",
+    "type": "React.ToggleEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "d476bb9eee629862": {
+    "name": "onTouchCancel",
+    "type": "React.TouchEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "0544577dbf52b5b2": {
+    "name": "onTouchCancelCapture",
+    "type": "React.TouchEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "c38d84a17deab995": {
+    "name": "onTouchEnd",
+    "type": "React.TouchEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "bb7fb1f738351564": {
+    "name": "onTouchEndCapture",
+    "type": "React.TouchEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "8f2eeb1fd59af7a7": {
+    "name": "onTouchMove",
+    "type": "React.TouchEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "7bea68234da1edf3": {
+    "name": "onTouchMoveCapture",
+    "type": "React.TouchEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "2c253873944275d2": {
+    "name": "onTouchStart",
+    "type": "React.TouchEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "5de195db5d0c7dca": {
+    "name": "onTouchStartCapture",
+    "type": "React.TouchEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "074ae8c6078a053b": {
+    "name": "onTransitionCancel",
+    "type": "React.TransitionEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "760ec98838dd0cc9": {
+    "name": "onTransitionCancelCapture",
+    "type": "React.TransitionEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "ab124cd6483995f0": {
+    "name": "onTransitionEnd",
+    "type": "React.TransitionEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "05a22944a6662127": {
+    "name": "onTransitionEndCapture",
+    "type": "React.TransitionEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "a9e5b0e382149cdb": {
+    "name": "onTransitionRun",
+    "type": "React.TransitionEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "fa3053a89714be05": {
+    "name": "onTransitionRunCapture",
+    "type": "React.TransitionEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "64c56708808d6e64": {
+    "name": "onTransitionStart",
+    "type": "React.TransitionEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "6a4aff39c15dca99": {
+    "name": "onTransitionStartCapture",
+    "type": "React.TransitionEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "76ba6f00ed44dcf2": {
+    "name": "onVolumeChange",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "49dd93c6c2480e27": {
+    "name": "onVolumeChangeCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "f21376c0e196f719": {
+    "name": "onWaiting",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "f2a9b29e846ebba9": {
+    "name": "onWaitingCapture",
+    "type": "React.ReactEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "fbae7613b70111b9": {
+    "name": "onWheel",
+    "type": "React.WheelEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "805c8c0817380580": {
+    "name": "onWheelCapture",
+    "type": "React.WheelEventHandler<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "",
+    "native": true
+  },
+  "3a0b02c0f61ccf96": {
+    "name": "ref",
+    "type": "React.Ref<HTMLDListElement> | undefined",
+    "required": false,
+    "default": null,
+    "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+    "native": true
+  },
   "f20496e57373867b": {
     "name": "htmlFor",
     "type": "string | undefined",

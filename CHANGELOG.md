@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.20.0
+
+### Admin console building blocks
+
+- New: **CopyableValue** shows a long identifier (fingerprint, SHA-256, key id, serial) short,
+  `429d38f…eb223`, with the full value in a tooltip (also on keyboard focus and tap), read in
+  full by screen readers, and a copy button. `middleTruncate()` is exported.
+- New: **SecretValue** shows a secret read-only: masked by default, a show/hide toggle
+  (aria-pressed) and a copy button that copies without revealing. A secret the API never
+  returns shows `writeOnly` text instead ("Set · expires Mar 3").
+- New: **CommandBlock**, a command to copy with optional platform tabs (macOS / Linux,
+  Windows PowerShell). Blocks sharing a `syncKey` switch together and remember the choice;
+  Windows visitors start on the `windows` variant. `secrets` masks tokens inside the snippet
+  until revealed, while copy always copies the real command.
+- New: **DescriptionList**, label and value pairs as a semantic `<dl>`, inline or stacked,
+  with an optional (i) explanation per row.
+- New: **Stepper** and **StepperItem**, a vertical setup flow with content: done steps fold to
+  a one-line summary with a "Show steps" toggle, the current step is open with
+  `aria-current="step"`, and titles are headings that announce their status.
+- New: **InfoTip**, an (i) button that opens a short explanation in a popover; click, tap or
+  Enter, not hover.
+- New: **SettingRow** and **SettingRows**, a setting's name, one-line description, optional
+  (i) and Learn more link with its control on the right (below on phones). A single control
+  element is described by the description through `aria-describedby`.
+- New: **DangerZone** and **DangerZoneItem** for irreversible actions, and
+  **TypeToConfirmDialog**, which enables its destructive button only after the exact text is
+  typed and stays open if the action fails.
+- Change: **StatStrip** wraps to two columns below 640px (an odd last figure spans both)
+  instead of squeezing every figure into one row; `columns` sets the count from 640px. The
+  dividers are drawn so they stay correct however the figures wrap, on every Card variant.
+
 ## 0.19.2
 
 - Fix: a DropdownMenu opened with a mouse press closed again at once on pages where an

@@ -408,6 +408,94 @@ export const usage: Record<string, Usage> = {
       'A named log region (aria-live="polite") that joins the tab order so keyboard users can scroll it. Jump to latest respects reduced motion. Give it a bounded height.',
     ],
   },
+  'copyable-value': {
+    use: [
+      'Fingerprints, SHA-256 hashes, key ids, serials and other long identifiers people compare or paste, not read.',
+    ],
+    avoid: [
+      'Secrets; use SecretValue. Short values that fit; show them as text. Values people must read in full on screen; set `full`.',
+    ],
+    a11y: [
+      'Screen readers read the whole value; the shortened text is hidden from them. The text is focusable so the tooltip with the full value opens from the keyboard. The copy button is named "Copy <label>".',
+    ],
+  },
+  'secret-value': {
+    use: [
+      'Showing an existing key, token or invite link read-only, masked until asked. Write-only secrets the API never returns: pass `writeOnly` ("Set · expires Mar 3").',
+    ],
+    avoid: ['Entering a secret; use SecretInput. Non-secret identifiers; use CopyableValue.'],
+    a11y: [
+      'The mask is hidden from screen readers, which hear "<label> hidden". The toggle is named "Show <label>" / "Hide <label>" with aria-pressed; copy works without revealing.',
+    ],
+  },
+  'command-block': {
+    use: [
+      'A command or snippet to copy and run, especially one that differs per platform (macOS / Linux vs Windows PowerShell). Blocks with the same `syncKey` switch together.',
+      'Snippets that embed a token: list it in `secrets` so it is masked on screen but copied in full.',
+    ],
+    avoid: [
+      'Code to read rather than run; use CodeBlock (Markdown). Inline commands in a sentence; use Kbd or code.',
+    ],
+    a11y: [
+      'Platform tabs are a radio group named by `tabsLabel` ("Platform"); arrow keys move and choose. Copy is named "Copy <label>". The reveal toggle reports aria-pressed.',
+    ],
+  },
+  'description-list': {
+    use: ['Record details and summaries: plan, status, expiry, owner.'],
+    avoid: ['Tabular data with several records; use Table or DataTable.'],
+    a11y: [
+      'A real <dl> with <dt> and <dd>. Each `info` adds an (i) button named "About <term>" that opens a popover.',
+    ],
+  },
+  stepper: {
+    use: [
+      'A setup done once and in order, where each step has instructions or a form (signing setup, connecting an identity provider).',
+    ],
+    avoid: [
+      'A progress indicator with no content; use Steps. Tasks that can be done in any order; use OnboardingChecklist.',
+    ],
+    a11y: [
+      'An ordered list; the current step has aria-current="step". Titles are headings (h3 by default) whose names end with the status ("Done", "Current step"). Folded steps have a "Show steps" button with aria-expanded.',
+    ],
+  },
+  'info-tip': {
+    use: ['Moving a longer explanation off the page, next to the term it explains.'],
+    avoid: [
+      'Information people need to complete the task; keep that visible. Interactive content beyond a link; use a Popover or Sheet.',
+    ],
+    a11y: [
+      'A button named by `label` ("About signing keys") with aria-expanded; opens on click, tap or Enter, closes on Escape, unlike a hover-only tooltip.',
+    ],
+  },
+  'setting-row': {
+    use: [
+      'Settings pages: each setting with its name, one line of explanation and its control on the right.',
+    ],
+    avoid: ['Long forms people fill in once; use Field and FieldGrid.'],
+    a11y: [
+      "With `htmlFor` the name is the control's label. SettingRows is a region named by its title. Learn more is a plain link.",
+    ],
+  },
+  'danger-zone': {
+    use: [
+      'Grouping irreversible actions (suspend, delete, revoke) at the end of a page, each with its consequence.',
+    ],
+    avoid: ['Ordinary actions; keep the danger colour for what cannot be undone.'],
+    a11y: [
+      'A region named by its heading ("Danger zone"). Each action should open a confirmation such as TypeToConfirmDialog.',
+    ],
+  },
+  'type-to-confirm': {
+    use: [
+      'Confirming an action with wide or permanent effect: suspending an organization, deleting a key.',
+    ],
+    avoid: [
+      'Everyday confirmations; use AlertDialog. Actions that can be undone; prefer an undo toast.',
+    ],
+    a11y: [
+      'An alert dialog; the field is labelled "Type <text> to confirm" and Enter submits once it matches. The dialog stays open if the action fails.',
+    ],
+  },
   'copy-button': {
     use: [
       'Copying a value the person will paste elsewhere: a key, an id, a command, a code block.',

@@ -169,6 +169,31 @@ test.describe('data table', () => {
   });
 });
 
+test.describe('stat strip', () => {
+  test('four figures: one row on a desktop, two columns on a phone', async ({ page, isMobile }) => {
+    await page.goto(matrix('surfaces'));
+    await ready(page);
+    const items = page.locator('[data-matrix-cell="StatStrip/four"] [data-slot=stat-strip-item]');
+    await expect(items).toHaveCount(4);
+    const boxes = await items.evaluateAll((els) =>
+      els.map((el) => {
+        const r = el.getBoundingClientRect();
+        return { x: Math.round(r.x), y: Math.round(r.y), w: r.width };
+      }),
+    );
+    const columns = new Set(boxes.map((b) => b.x)).size;
+    expect(columns).toBe(isMobile ? 2 : 4);
+    // Wide enough that a label like "Devices in lockdown" is not split word by word.
+    if (isMobile) for (const b of boxes) expect(b.w).toBeGreaterThan(140);
+    // The odd figure of three spans both columns on a phone.
+    const three = page.locator('[data-matrix-cell="StatStrip"] [data-slot=stat-strip-item]');
+    const widths = await three.evaluateAll((els) =>
+      els.map((el) => el.getBoundingClientRect().width),
+    );
+    if (isMobile) expect(widths[2]).toBeGreaterThan(widths[0]! * 1.8);
+  });
+});
+
 test.describe('overlays on a phone', () => {
   test.skip(({ isMobile }) => !isMobile, 'touch project only');
   test('a dialog with mobile="sheet" docks to the bottom edge', async ({ page }) => {

@@ -490,6 +490,56 @@ const all: ComponentDoc[] = [
     title: 'Date Time Picker',
     description: 'A DatePicker and a TimePicker in one labelled group, reported as one local Date.',
   },
+  {
+    name: 'copyable-value',
+    title: 'Copyable Value',
+    description:
+      'A long id, hash or fingerprint shown short, with the full value in a tooltip and a copy button.',
+  },
+  {
+    name: 'secret-value',
+    title: 'Secret Value',
+    description: 'A read-only secret: masked, with show, hide and copy, or a write-only status.',
+  },
+  {
+    name: 'command-block',
+    title: 'Command Block',
+    description: 'A command to copy, with platform tabs that switch together and masked secrets.',
+  },
+  {
+    name: 'description-list',
+    title: 'Description List',
+    description: 'Label and value pairs in a semantic list, with optional (i) explanations.',
+  },
+  {
+    name: 'stepper',
+    title: 'Stepper',
+    description:
+      'A vertical setup flow: finished steps fold to a summary, the current step is open.',
+  },
+  {
+    name: 'info-tip',
+    title: 'Info Tip',
+    description: 'An (i) button that opens a short explanation; works on touch and keyboard.',
+  },
+  {
+    name: 'setting-row',
+    title: 'Setting Row',
+    description:
+      'A setting with its name, one-line description and control, grouped in bordered rows.',
+  },
+  {
+    name: 'danger-zone',
+    title: 'Danger Zone',
+    description:
+      'A section for actions that cannot be undone, each with its consequence and button.',
+  },
+  {
+    name: 'type-to-confirm',
+    title: 'Type To Confirm Dialog',
+    description:
+      'A confirmation that enables a destructive action only after the exact name is typed.',
+  },
 ];
 
 export const components = [...all].sort((a, b) => a.title.localeCompare(b.title));

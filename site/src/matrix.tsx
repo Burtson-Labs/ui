@@ -92,7 +92,18 @@ import {
   ContextMenuShortcut,
   ContextMenuTrigger,
   Conversation,
+  CommandBlock,
   CopyButton,
+  CopyableValue,
+  DangerZone,
+  DangerZoneItem,
+  DescriptionList,
+  InfoTip,
+  SecretValue,
+  SettingRow,
+  SettingRows,
+  Stepper,
+  StepperItem,
   DataTable,
   DatePicker,
   DateRangePicker,
@@ -599,6 +610,88 @@ function Fields() {
           <Textarea defaultValue="Disabled" disabled aria-label="Disabled notes" />
           <Textarea defaultValue="Invalid" aria-invalid aria-label="Invalid notes" />
         </div>
+      </Cell>
+      <Cell name="CopyableValue">
+        <div className="grid w-64 gap-2 text-sm">
+          <CopyableValue
+            value="429d38f266dddca7af113500bd89886e817a851d0bdc7524b36d9882aedeb223"
+            label="fingerprint"
+          />
+          <CopyableValue value="acme-2026b" label="key id" />
+        </div>
+      </Cell>
+      <Cell name="SecretValue">
+        <div className="grid w-64 gap-2 text-sm">
+          <SecretValue value="chk_live_7Qm2x9Lr4Tz8" label="channel key" />
+          <SecretValue label="client secret" writeOnly="Set · expires Mar 3" />
+        </div>
+      </Cell>
+      <Cell name="CommandBlock" wide>
+        <CommandBlock
+          syncKey={false}
+          variants={[
+            { id: 'unix', label: 'macOS / Linux', code: 'stealth enroll --token tok_1' },
+            {
+              id: 'windows',
+              label: 'Windows PowerShell',
+              code: 'stealth.exe enroll --token tok_1',
+            },
+          ]}
+          secrets={['tok_1']}
+        />
+      </Cell>
+      <Cell name="DescriptionList">
+        <DescriptionList
+          className="w-64"
+          items={[
+            { term: 'Plan', value: 'Active' },
+            { term: 'Expires', value: 'Dec 4', info: 'Devices fall back to lockdown after this.' },
+          ]}
+        />
+      </Cell>
+      <Cell name="InfoTip">
+        <span className="flex items-center gap-1 text-sm">
+          Fingerprint{' '}
+          <InfoTip label="About the fingerprint">Only the fingerprint is registered.</InfoTip>
+        </span>
+      </Cell>
+      <Cell name="Stepper" wide>
+        <Stepper className="w-full max-w-md">
+          <StepperItem status="done" title="Done step" summary="Finished on Nov 12">
+            <p className="m-0 text-sm">Body</p>
+          </StepperItem>
+          <StepperItem status="current" title="Current step">
+            <p className="m-0 text-sm">Body</p>
+          </StepperItem>
+          <StepperItem status="error" title="Error step" defaultOpen={false}>
+            <p className="m-0 text-sm">Body</p>
+          </StepperItem>
+          <StepperItem status="upcoming" title="Upcoming step" />
+        </Stepper>
+      </Cell>
+      <Cell name="SettingRow" wide>
+        <SettingRows title="Settings" className="w-full max-w-md">
+          <SettingRow
+            label="Updates"
+            description="Check daily."
+            control={<CopyButton value="x" label="Copy" />}
+          />
+          <SettingRow
+            label="Approvals"
+            description="Two people."
+            info="Second admin approves."
+            control={<span className="text-sm">On</span>}
+          />
+        </SettingRows>
+      </Cell>
+      <Cell name="DangerZone" wide>
+        <DangerZone className="w-full max-w-md">
+          <DangerZoneItem
+            title="Suspend"
+            description="Read-only console."
+            action={<CopyButton value="x" label="Copy" />}
+          />
+        </DangerZone>
       </Cell>
       <Cell name="SecretInput">
         <div className="grid w-64 gap-2">
@@ -1307,6 +1400,17 @@ function Surfaces({ density }: { density?: 'compact' }) {
             { label: 'Runs today', value: '1,284', detail: '+12%', href: '#surfaces' },
             { label: 'Failures', value: '3', detail: '2 more', onSelect: () => undefined },
             { label: 'Median', value: '2m 14s' },
+          ]}
+        />
+      </Cell>
+      <Cell name="StatStrip/four" wide>
+        <StatStrip
+          className="w-full"
+          stats={[
+            { label: 'Published serial', value: '41', detail: 'Expires in 4 days' },
+            { label: 'Pending approval', value: '1', detail: '1 approved, not published' },
+            { label: 'Devices in lockdown', value: '1', detail: 'of 35 enrolled' },
+            { label: 'Claude Code drift', value: '2', detail: '1 not seen in 7 days' },
           ]}
         />
       </Cell>
